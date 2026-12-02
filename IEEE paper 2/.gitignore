@@ -1,0 +1,3 @@
+data\uci_real\*.txt
+__pycache__/
+*.pyc
