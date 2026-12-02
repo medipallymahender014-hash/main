@@ -1,0 +1,88 @@
+{
+  "dp_analysis": [
+    {
+      "rounds": 1,
+      "epsilon": 1.1216,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0
+    },
+    {
+      "rounds": 5,
+      "epsilon": 2.7554,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0
+    },
+    {
+      "rounds": 10,
+      "epsilon": 3.1949,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0
+    },
+    {
+      "rounds": 20,
+      "epsilon": 4.0374,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0
+    },
+    {
+      "rounds": 50,
+      "epsilon": 5.2918,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0
+    }
+  ],
+  "utility_tradeoff": [
+    {
+      "rounds": 1,
+      "epsilon": 1.1216,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0,
+      "accuracy_drop_pct": 5.0,
+      "estimated_accuracy": 92.82
+    },
+    {
+      "rounds": 5,
+      "epsilon": 2.7554,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0,
+      "accuracy_drop_pct": 5.0,
+      "estimated_accuracy": 92.82
+    },
+    {
+      "rounds": 10,
+      "epsilon": 3.1949,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0,
+      "accuracy_drop_pct": 5.0,
+      "estimated_accuracy": 92.82
+    },
+    {
+      "rounds": 20,
+      "epsilon": 4.0374,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0,
+      "accuracy_drop_pct": 5.0,
+      "estimated_accuracy": 92.82
+    },
+    {
+      "rounds": 50,
+      "epsilon": 5.2918,
+      "delta": 1e-05,
+      "sigma": 1.0,
+      "clip_norm": 1.0,
+      "accuracy_drop_pct": 5.0,
+      "estimated_accuracy": 92.82
+    }
+  ],
+  "mechanism": "Gaussian",
+  "framework": "FedAvg + Renyi DP"
+}

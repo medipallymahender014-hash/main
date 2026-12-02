@@ -1,0 +1,77 @@
+# SCI-level config — scaled model targeting ~1.51M parameters
+# Inherits all Phase 1 settings, only overrides model dimensions and training scale
+
+simulation:
+  horizon_hours: 24
+  timestep_minutes: 5
+  strategic_interval_minutes: 60
+  n_appliances: 16
+  n_rooms: 5
+  n_users: 1
+  history_window: 60
+  n_households_train: 35
+  n_households_val: 8
+  n_households_test: 7
+  phase: 1
+
+training:
+  episodes: 300
+  test_episodes: 50
+  warmup_episodes: 10
+  batch_size: 256
+  replay_buffer_size: 10000
+  checkpoint_interval: 10
+  seed: 42
+  device: auto
+
+# Scaled model → ~1.51M total parameters
+model:
+  context_input_dim: 11
+  context_hidden_dim: 256      # was 128
+  context_output_dim: 256      # was 128
+  gat_node_dim: 32
+  gat_hidden_dim: 128          # was 64
+  gat_output_dim: 128          # was 64
+  gat_heads: 4
+  gat_dropout: 0.1
+  combined_dim: 384            # 256+128 (was 192)
+  manager_hidden: [256, 128]   # was [128, 64]
+  worker_hidden: [256, 128]    # was [128, 64]
+  action_embed_dim: 64         # was 32
+  n_high_actions: 27
+  n_low_actions: 3
+  n_total_nodes: 22
+
+ppo:
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_loss_coef: 0.5
+  max_grad_norm: 1.0
+  n_update_epochs: 4
+  manager_update_interval: 12
+
+reward:
+  alpha: 0.7
+  beta: 0.3
+  gamma_peak: 0.5
+  peak_limit_kw: 5.0
+
+logging:
+  log_dir: logs/sci
+  checkpoint_dir: checkpoints/sci
+  results_dir: results/sci
+  tensorboard: false
+
+# SCI-specific experiment settings
+sci:
+  seeds: [42, 7, 123, 256, 999]
+  n_baseline_episodes: 150
+  n_ablation_episodes: 200
+  convergence_threshold_pct: 5.0   # within 5% of best reward for 10 episodes
+  dp_noise_sigma: 1.0
+  dp_clip_norm: 1.0
+  dp_delta: 1.0e-5

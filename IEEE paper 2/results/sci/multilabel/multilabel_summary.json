@@ -1,0 +1,74 @@
+{
+  "3class": {
+    "task": "multiclass_3",
+    "class_names": [
+      "Low-Power",
+      "Mid-Power",
+      "High-Power"
+    ],
+    "test_accuracy": 41.28,
+    "f1_macro": 40.8,
+    "f1_weighted": 41.53,
+    "best_val_accuracy": 39.61,
+    "n_epochs_trained": 150,
+    "per_class": {
+      "Low-Power": {
+        "precision": 38.62,
+        "recall": 55.35,
+        "f1-score": 45.49
+      },
+      "Mid-Power": {
+        "precision": 29.64,
+        "recall": 37.3,
+        "f1-score": 33.03
+      },
+      "High-Power": {
+        "precision": 68.45,
+        "recall": 32.28,
+        "f1-score": 43.87
+      }
+    }
+  },
+  "5class": {
+    "task": "multiclass_5",
+    "class_names": [
+      "Standby",
+      "Eco",
+      "Normal",
+      "Active",
+      "Peak"
+    ],
+    "test_accuracy": 30.4,
+    "f1_macro": 29.4,
+    "f1_weighted": 30.21,
+    "best_val_accuracy": 30.53,
+    "n_epochs_trained": 150,
+    "per_class": {
+      "Standby": {
+        "precision": 16.81,
+        "recall": 31.15,
+        "f1-score": 21.84
+      },
+      "Eco": {
+        "precision": 31.19,
+        "recall": 37.41,
+        "f1-score": 34.02
+      },
+      "Normal": {
+        "precision": 22.78,
+        "recall": 16.24,
+        "f1-score": 18.96
+      },
+      "Active": {
+        "precision": 22.98,
+        "recall": 12.83,
+        "f1-score": 16.46
+      },
+      "Peak": {
+        "precision": 59.74,
+        "recall": 52.2,
+        "f1-score": 55.72
+      }
+    }
+  }
+}

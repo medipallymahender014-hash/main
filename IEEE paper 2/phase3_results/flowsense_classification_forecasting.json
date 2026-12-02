@@ -1,0 +1,19 @@
+{
+  "flowsense_classification": {
+    "params": 39377,
+    "accuracy_pct": 96.9298245614035,
+    "precision_pct": 93.66240097501523,
+    "recall_pct": 99.03350515463917,
+    "f1_pct": 96.27309740056374,
+    "TP": 1537,
+    "TN": 2220,
+    "FP": 104,
+    "FN": 15
+  },
+  "flowsense_forecasting": {
+    "params": 39377,
+    "mae_kw": 0.09490038454532623,
+    "rmse_kw": 0.1277943104505539,
+    "mape_pct": 9.534146308898926
+  }
+}

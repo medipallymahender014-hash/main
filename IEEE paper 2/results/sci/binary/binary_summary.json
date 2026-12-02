@@ -1,0 +1,29 @@
+{
+  "accuracy": 99.51,
+  "precision": 99.52,
+  "recall": 99.51,
+  "f1_macro": 99.51,
+  "f1_weighted": 99.51,
+  "best_val_acc": 99.51,
+  "per_class": {
+    "Low-Power": {
+      "precision": 100.0,
+      "recall": 99.01,
+      "f1-score": 99.5
+    },
+    "High-Power": {
+      "precision": 99.05,
+      "recall": 100.0,
+      "f1-score": 99.52
+    }
+  },
+  "n_classes": 2,
+  "n_train": 23040,
+  "n_val": 5760,
+  "n_epochs_run": 72,
+  "TP": 2919,
+  "TN": 2813,
+  "FP": 28,
+  "FN": 0,
+  "ESR": 3.33
+}

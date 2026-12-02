@@ -1,0 +1,235 @@
+{
+  "task_definition": "\nTask-complexity sensitivity analysis (real experiment, not synthetic data):\ntests the hypothesis that the ORIGINAL classification task (per-day 40th-\npercentile threshold on raw Global_active_power) is largely linear/axis-\naligned-splittable -- motivated by DLinear exactly tying FlowSense-HRL's\naccuracy and Random Forest/XGBoost winning outright on that task.\n\nNew, harder label (decided once, before any run, not tuned for a preferred\noutcome): for each 12-step window, let g be the window's Global_active_power\nseries. Define:\n  accel      = second difference of a 3-point moving average of g\n               (approximates d^2(power)/dt^2 over the window)\n  accel_pctl = accel's value at the LAST timestep, ranked against the\n               distribution of that quantity over the SAME CALENDAR DAY\n  ratio_dev  = L1 deviation of (Sub_metering_1, Sub_metering_2, Sub_metering_3)\n               at the last timestep, normalized to proportions of their sum,\n               from that day's own mean proportions\nLabel = 1 iff BOTH:\n  (a) accel_pctl > 60th percentile of the day's own accel distribution\n  (b) ratio_dev  > 60th percentile of the day's own ratio_dev distribution\nThis is an AND of two independently-thresholded nonlinear (curvature,\nproportion-deviation) signals -- not recoverable by a single raw-feature\naxis-aligned split or a linear combination of raw features, unlike the\noriginal label.\n\nReuses the exact same parquet, FEATURE_COLS, WINDOW, split protocol as\nrun_problem3_classification_repro.py and run_problem3_dl_baselines_extra.py.\nEvery model class is imported, not reimplemented. Run once; no label-design\niteration.\n",
+  "class_distribution": {
+    "train": {
+      "n": 18132,
+      "pos": 2957,
+      "neg": 15175,
+      "pos_frac": 0.1630818396806717
+    },
+    "val": {
+      "n": 3876,
+      "pos": 637,
+      "neg": 3239,
+      "pos_frac": 0.1643446832895279
+    },
+    "test": {
+      "n": 3876,
+      "pos": 610,
+      "neg": 3266,
+      "pos_frac": 0.15737874805927277
+    }
+  },
+  "flowsense_hrl": {
+    "params": 39377,
+    "accuracy_pct": 84.31372549019608,
+    "precision_pct": 62.5,
+    "recall_pct": 0.819672131147541,
+    "f1_pct": 1.6181229773462786,
+    "roc_auc": 0.7615070322146708,
+    "pr_auc": 0.3415670042128588,
+    "confusion_matrix": {
+      "TP": 5,
+      "TN": 3263,
+      "FP": 3,
+      "FN": 605
+    }
+  },
+  "lstm": {
+    "params": 52801,
+    "accuracy_pct": 84.15892672858617,
+    "precision_pct": 46.42857142857143,
+    "recall_pct": 4.2622950819672125,
+    "f1_pct": 7.807807807807807,
+    "roc_auc": 0.7591677291116621,
+    "pr_auc": 0.3338593557056173,
+    "confusion_matrix": {
+      "TP": 26,
+      "TN": 3236,
+      "FP": 30,
+      "FN": 584
+    }
+  },
+  "gru_plain": {
+    "params": 39617,
+    "accuracy_pct": 84.31372549019608,
+    "precision_pct": 62.5,
+    "recall_pct": 0.819672131147541,
+    "f1_pct": 1.6181229773462786,
+    "roc_auc": 0.7588748456526758,
+    "pr_auc": 0.3325353245573098,
+    "confusion_matrix": {
+      "TP": 5,
+      "TN": 3263,
+      "FP": 3,
+      "FN": 605
+    }
+  },
+  "gru_attention": {
+    "params": 39682,
+    "accuracy_pct": 84.26212590299278,
+    "precision_pct": 0.0,
+    "recall_pct": 0.0,
+    "f1_pct": 0.0,
+    "roc_auc": 0.5172778653388613,
+    "pr_auc": 0.16906245120357594,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 3266,
+      "FP": 0,
+      "FN": 610
+    }
+  },
+  "tcn": {
+    "params": 26753,
+    "accuracy_pct": 84.28792569659443,
+    "precision_pct": 52.63157894736842,
+    "recall_pct": 1.639344262295082,
+    "f1_pct": 3.1796502384737684,
+    "roc_auc": 0.7375166895887083,
+    "pr_auc": 0.3199962771120592,
+    "confusion_matrix": {
+      "TP": 10,
+      "TN": 3257,
+      "FP": 9,
+      "FN": 600
+    }
+  },
+  "transformer": {
+    "params": 68481,
+    "accuracy_pct": 84.26212590299278,
+    "precision_pct": 0.0,
+    "recall_pct": 0.0,
+    "f1_pct": 0.0,
+    "roc_auc": 0.5665686205615733,
+    "pr_auc": 0.2050342753298947,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 3266,
+      "FP": 0,
+      "FN": 610
+    }
+  },
+  "bilstm": {
+    "params": 138369,
+    "accuracy_pct": 84.21052631578947,
+    "precision_pct": 45.45454545454545,
+    "recall_pct": 1.639344262295082,
+    "f1_pct": 3.1645569620253164,
+    "roc_auc": 0.7502474576611486,
+    "pr_auc": 0.31970718255363795,
+    "confusion_matrix": {
+      "TP": 10,
+      "TN": 3254,
+      "FP": 12,
+      "FN": 600
+    }
+  },
+  "cnn_lstm": {
+    "params": 35329,
+    "accuracy_pct": 84.26212590299278,
+    "precision_pct": 0.0,
+    "recall_pct": 0.0,
+    "f1_pct": 0.0,
+    "roc_auc": 0.5615880959312539,
+    "pr_auc": 0.19106761515806323,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 3266,
+      "FP": 0,
+      "FN": 610
+    }
+  },
+  "informer_lite": {
+    "params": 34113,
+    "accuracy_pct": 84.26212590299278,
+    "precision_pct": 0.0,
+    "recall_pct": 0.0,
+    "f1_pct": 0.0,
+    "roc_auc": 0.5632475178942508,
+    "pr_auc": 0.20618524125925936,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 3266,
+      "FP": 0,
+      "FN": 610
+    }
+  },
+  "autoformer_lite": {
+    "params": 9217,
+    "accuracy_pct": 84.26212590299278,
+    "precision_pct": 0.0,
+    "recall_pct": 0.0,
+    "f1_pct": 0.0,
+    "roc_auc": 0.5751169526065876,
+    "pr_auc": 0.19565884668199396,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 3266,
+      "FP": 0,
+      "FN": 610
+    }
+  },
+  "dlinear": {
+    "params": 7809,
+    "accuracy_pct": 83.97832817337462,
+    "precision_pct": 42.465753424657535,
+    "recall_pct": 5.081967213114754,
+    "f1_pct": 9.077598828696926,
+    "roc_auc": 0.7655642335839699,
+    "pr_auc": 0.3304434159938752,
+    "confusion_matrix": {
+      "TP": 31,
+      "TN": 3224,
+      "FP": 42,
+      "FN": 579
+    }
+  },
+  "patchtst_lite": {
+    "params": 9121,
+    "accuracy_pct": 84.18472652218783,
+    "precision_pct": 38.46153846153847,
+    "recall_pct": 0.819672131147541,
+    "f1_pct": 1.605136436597111,
+    "roc_auc": 0.7715634505536426,
+    "pr_auc": 0.333952683398964,
+    "confusion_matrix": {
+      "TP": 5,
+      "TN": 3258,
+      "FP": 8,
+      "FN": 605
+    }
+  },
+  "random_forest": {
+    "params": 120,
+    "accuracy_pct": 84.23632610939113,
+    "precision_pct": 0.0,
+    "recall_pct": 0.0,
+    "f1_pct": 0.0,
+    "roc_auc": 0.7527019565719334,
+    "pr_auc": 0.32323895622001697,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 3265,
+      "FP": 1,
+      "FN": 610
+    },
+    "note": "params field is input feature dimensionality (120), not a comparable NN parameter count"
+  },
+  "xgboost": {
+    "params": 120,
+    "accuracy_pct": 83.6687306501548,
+    "precision_pct": 37.362637362637365,
+    "recall_pct": 5.573770491803279,
+    "f1_pct": 9.700427960057063,
+    "roc_auc": 0.7630590384789135,
+    "pr_auc": 0.327466736118458,
+    "confusion_matrix": {
+      "TP": 34,
+      "TN": 3209,
+      "FP": 57,
+      "FN": 576
+    },
+    "note": "params field is input feature dimensionality (120), not a comparable NN parameter count"
+  }
+}

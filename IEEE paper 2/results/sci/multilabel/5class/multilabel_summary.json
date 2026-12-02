@@ -1,0 +1,39 @@
+{
+  "accuracy": 96.91,
+  "precision": 97.5,
+  "recall": 96.13,
+  "f1_macro": 96.67,
+  "f1_weighted": 96.87,
+  "best_val_acc": 96.91,
+  "per_class": {
+    "Standby": {
+      "precision": 100.0,
+      "recall": 85.12,
+      "f1-score": 91.96
+    },
+    "Eco": {
+      "precision": 92.2,
+      "recall": 98.15,
+      "f1-score": 95.08
+    },
+    "Normal": {
+      "precision": 96.05,
+      "recall": 100.0,
+      "f1-score": 97.98
+    },
+    "Active": {
+      "precision": 99.82,
+      "recall": 97.57,
+      "f1-score": 98.68
+    },
+    "Peak": {
+      "precision": 99.4,
+      "recall": 99.83,
+      "f1-score": 99.62
+    }
+  },
+  "n_classes": 5,
+  "n_train": 23040,
+  "n_val": 5760,
+  "n_epochs_run": 69
+}

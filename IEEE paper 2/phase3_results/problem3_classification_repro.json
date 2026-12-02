@@ -1,0 +1,257 @@
+{
+  "label_rule": "Binary label from data/download_uci.py: per-CALENDAR-DAY, label=1 ('efficient') if Global_active_power < that day's 40th percentile of Global_active_power, else label=0. Threshold is recomputed per day (adaptive daily threshold, not a single global cutoff).",
+  "split_protocol": "Time-based 70/15/15 train/val/test split (data/download_uci.py), no shuffling before splitting; sliding windows (size=12, 1-hour lookback) are built independently within each split so no window crosses a split boundary.",
+  "leakage_check": "No feature normalization is applied to any classification model in this comparison (raw FEATURE_COLS values used directly), so there is no train/test normalization-leakage risk for this task. Windows are generated per-split, preventing any window from containing timesteps spanning two different splits.",
+  "class_distribution": {
+    "train": {
+      "n": 18132,
+      "pos": 7242,
+      "neg": 10890,
+      "pos_frac": 0.399404376745224
+    },
+    "val": {
+      "n": 3876,
+      "pos": 1552,
+      "neg": 2324,
+      "pos_frac": 0.40041279792785645
+    },
+    "test": {
+      "n": 3876,
+      "pos": 1552,
+      "neg": 2324,
+      "pos_frac": 0.40041279792785645
+    }
+  },
+  "flowsense_hrl": {
+    "params": 39377,
+    "accuracy_pct": 96.9298245614035,
+    "precision_pct": 93.66240097501523,
+    "recall_pct": 99.03350515463917,
+    "f1_pct": 96.27309740056374,
+    "roc_auc": 0.9933501494934082,
+    "pr_auc": 0.9887856686712374,
+    "confusion_matrix": {
+      "TP": 1537,
+      "TN": 2220,
+      "FP": 104,
+      "FN": 15
+    }
+  },
+  "lstm": {
+    "params": 52801,
+    "accuracy_pct": 96.74922600619195,
+    "precision_pct": 93.10761789600967,
+    "recall_pct": 99.22680412371135,
+    "f1_pct": 96.06986899563319,
+    "roc_auc": 0.9931230814273294,
+    "pr_auc": 0.9886254030618795,
+    "confusion_matrix": {
+      "TP": 1540,
+      "TN": 2210,
+      "FP": 114,
+      "FN": 12
+    }
+  },
+  "gru_plain": {
+    "params": 39617,
+    "accuracy_pct": 96.69762641898865,
+    "precision_pct": 94.33374844333748,
+    "recall_pct": 97.6159793814433,
+    "f1_pct": 95.94680177327423,
+    "roc_auc": 0.992146605568075,
+    "pr_auc": 0.9867769795358886,
+    "confusion_matrix": {
+      "TP": 1515,
+      "TN": 2233,
+      "FP": 91,
+      "FN": 37
+    }
+  },
+  "gru_attention": {
+    "params": 39682,
+    "accuracy_pct": 96.69762641898865,
+    "precision_pct": 93.04715840386942,
+    "recall_pct": 99.16237113402062,
+    "f1_pct": 96.00748596381784,
+    "roc_auc": 0.9924005669215893,
+    "pr_auc": 0.9872060575838021,
+    "confusion_matrix": {
+      "TP": 1539,
+      "TN": 2209,
+      "FP": 115,
+      "FN": 13
+    }
+  },
+  "random_forest": {
+    "params": 120,
+    "accuracy_pct": 98.24561403508771,
+    "precision_pct": 95.80246913580247,
+    "recall_pct": 100.0,
+    "f1_pct": 97.85624211853721,
+    "roc_auc": 0.9946096979966997,
+    "pr_auc": 0.9909458042791707,
+    "confusion_matrix": {
+      "TP": 1552,
+      "TN": 2256,
+      "FP": 68,
+      "FN": 0
+    },
+    "note": "params field is input feature dimensionality (120), not a comparable NN parameter count"
+  },
+  "xgboost": {
+    "params": 120,
+    "accuracy_pct": 98.21981424148606,
+    "precision_pct": 95.79987646695491,
+    "recall_pct": 99.93556701030928,
+    "f1_pct": 97.8240302743614,
+    "roc_auc": 0.9941037160423728,
+    "pr_auc": 0.9900649416688562,
+    "confusion_matrix": {
+      "TP": 1551,
+      "TN": 2256,
+      "FP": 68,
+      "FN": 1
+    },
+    "note": "params field is input feature dimensionality (120), not a comparable NN parameter count"
+  },
+  "gru_autoencoder": {
+    "model": "GRU Autoencoder (Abdul Rauf et al. 2024-style)",
+    "task_formulation": "UNSUPERVISED reconstruction-based anomaly detection (trained only on label=0 windows; flags high-reconstruction-error windows as the minority class) -- NOT the same task formulation as the other models in this table, which are direct SUPERVISED binary classifiers trained on both classes. Comparison is contextual only, exactly as already disclosed for Abdul Rauf et al.'s own externally-reported 90.97% figure.",
+    "threshold_selection": "reconstruction-error threshold maximizing F1 on the VALIDATION split only, then applied fixed to test",
+    "threshold_value": 2429.396829624369,
+    "val_f1_at_threshold": 0.5745794392523365,
+    "params": 92250,
+    "accuracy_pct": 40.58307533539732,
+    "precision_pct": 40.17787078210829,
+    "recall_pct": 98.96907216494846,
+    "f1_pct": 57.15348837209303,
+    "roc_auc": 0.5553495739216069,
+    "pr_auc": 0.43366354585232053,
+    "confusion_matrix": {
+      "TP": 1536,
+      "TN": 37,
+      "FP": 2287,
+      "FN": 16
+    }
+  },
+  "tcn": {
+    "params": 26753,
+    "accuracy_pct": 96.33642930856553,
+    "precision_pct": 92.77912621359224,
+    "recall_pct": 98.51804123711341,
+    "f1_pct": 95.5625,
+    "roc_auc": 0.9923595338644712,
+    "pr_auc": 0.9871585159097251,
+    "confusion_matrix": {
+      "TP": 1529,
+      "TN": 2205,
+      "FP": 119,
+      "FN": 23
+    }
+  },
+  "transformer": {
+    "params": 68481,
+    "accuracy_pct": 96.49122807017544,
+    "precision_pct": 94.47236180904522,
+    "recall_pct": 96.90721649484536,
+    "f1_pct": 95.67430025445293,
+    "roc_auc": 0.9908180217186862,
+    "pr_auc": 0.9855756888100917,
+    "confusion_matrix": {
+      "TP": 1504,
+      "TN": 2236,
+      "FP": 88,
+      "FN": 48
+    }
+  },
+  "bilstm": {
+    "params": 138369,
+    "accuracy_pct": 96.80082559339526,
+    "precision_pct": 93.8036809815951,
+    "recall_pct": 98.51804123711341,
+    "f1_pct": 96.10307982401007,
+    "roc_auc": 0.9922708137409727,
+    "pr_auc": 0.9872598166361375,
+    "confusion_matrix": {
+      "TP": 1529,
+      "TN": 2223,
+      "FP": 101,
+      "FN": 23
+    }
+  },
+  "cnn_lstm": {
+    "params": 35329,
+    "accuracy_pct": 96.28482972136223,
+    "precision_pct": 94.55696202531647,
+    "recall_pct": 96.26288659793815,
+    "f1_pct": 95.40229885057472,
+    "roc_auc": 0.9903611130826694,
+    "pr_auc": 0.9848509572300956,
+    "confusion_matrix": {
+      "TP": 1494,
+      "TN": 2238,
+      "FP": 86,
+      "FN": 58
+    }
+  },
+  "informer_lite": {
+    "params": 34113,
+    "accuracy_pct": 94.78844169246646,
+    "precision_pct": 95.0,
+    "recall_pct": 91.81701030927834,
+    "f1_pct": 93.38138925294889,
+    "roc_auc": 0.9898975504373901,
+    "pr_auc": 0.9840225707954479,
+    "confusion_matrix": {
+      "TP": 1425,
+      "TN": 2249,
+      "FP": 75,
+      "FN": 127
+    }
+  },
+  "autoformer_lite": {
+    "params": 9217,
+    "accuracy_pct": 95.84623323013416,
+    "precision_pct": 94.72668810289389,
+    "recall_pct": 94.90979381443299,
+    "f1_pct": 94.81815255873833,
+    "roc_auc": 0.9897209419415512,
+    "pr_auc": 0.9841117582497417,
+    "confusion_matrix": {
+      "TP": 1473,
+      "TN": 2242,
+      "FP": 82,
+      "FN": 79
+    }
+  },
+  "dlinear": {
+    "params": 7809,
+    "accuracy_pct": 96.9298245614035,
+    "precision_pct": 94.25571340333539,
+    "recall_pct": 98.32474226804123,
+    "f1_pct": 96.24724061810154,
+    "roc_auc": 0.9917229669783699,
+    "pr_auc": 0.9869516342195424,
+    "confusion_matrix": {
+      "TP": 1526,
+      "TN": 2231,
+      "FP": 93,
+      "FN": 26
+    }
+  },
+  "patchtst_lite": {
+    "params": 9121,
+    "accuracy_pct": 97.54901960784314,
+    "precision_pct": 94.88601355514479,
+    "recall_pct": 99.22680412371135,
+    "f1_pct": 97.00787401574802,
+    "roc_auc": 0.9945719919442128,
+    "pr_auc": 0.9908778436478993,
+    "confusion_matrix": {
+      "TP": 1540,
+      "TN": 2241,
+      "FP": 83,
+      "FN": 12
+    }
+  }
+}

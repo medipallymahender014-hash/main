@@ -1,0 +1,89 @@
+{
+  "rule_based": {
+    "confusion_matrix": {
+      "TP": 1035,
+      "TN": 1391,
+      "FP": 429,
+      "FN": 1023
+    },
+    "accuracy": 0.6255801959773079,
+    "precision": 0.7069672131147541,
+    "recall": 0.5029154518950437,
+    "specificity": 0.7642857142857142,
+    "f1_score": 0.5877342419080068,
+    "balanced_accuracy": 0.633600583090379,
+    "mcc": 0.2750790762260595,
+    "description": "occupancy-proxy AND above-median TOU price heuristic (no learning)",
+    "auc": null,
+    "auc_note": "N/A \u2014 deterministic rule, no probability score",
+    "inference_latency_ms": 0.011940000113099813
+  },
+  "context_only_mlp": {
+    "confusion_matrix": {
+      "TP": 1942,
+      "TN": 1767,
+      "FP": 53,
+      "FN": 116
+    },
+    "accuracy": 0.9564208354822074,
+    "precision": 0.9734335839598998,
+    "recall": 0.9436345966958212,
+    "specificity": 0.9708791208791209,
+    "f1_score": 0.9583024919812484,
+    "balanced_accuracy": 0.957256858787471,
+    "mcc": 0.9131707528517932,
+    "description": "last-timestep context features -> MLP (no GRU temporal encoding, no graph)",
+    "n_model_parameters": 898,
+    "auc": 0.9932501415008703,
+    "inference_latency_ms": 0.17287049995502457,
+    "train_loss_history": [
+      0.6500902607223246,
+      0.5152233109757776,
+      0.3481119399033314,
+      0.24466135523671365,
+      0.19763762710264712,
+      0.17175086487349014,
+      0.15475134910958388,
+      0.14487014422631753,
+      0.13560554394574653,
+      0.12810762780227414,
+      0.12383654258820749,
+      0.1217849237904885,
+      0.11939788966376039
+    ]
+  },
+  "context_gru_no_graph": {
+    "confusion_matrix": {
+      "TP": 1930,
+      "TN": 1812,
+      "FP": 8,
+      "FN": 128
+    },
+    "accuracy": 0.9649303764827231,
+    "precision": 0.9958720330237358,
+    "recall": 0.9378036929057337,
+    "specificity": 0.9956043956043956,
+    "f1_score": 0.9659659659659661,
+    "balanced_accuracy": 0.9667040442550647,
+    "mcc": 0.9316487119248925,
+    "description": "ContextualInputModule (GRU, 60-step history) -> MLP; no graph-attention module (ablation)",
+    "n_model_parameters": 199256,
+    "auc": 0.9944168562244365,
+    "inference_latency_ms": 36.86767000006512,
+    "train_loss_history": [
+      0.2637267045375259,
+      0.11893118218019054,
+      0.11501547117992864,
+      0.10902464515816815,
+      0.10105868645560918,
+      0.10191219799976657,
+      0.09921042892934473,
+      0.09635438299432098,
+      0.09059999254660851,
+      0.09768378840672504,
+      0.10191263944707875,
+      0.0977366859228796,
+      0.09654557663743907
+    ]
+  }
+}

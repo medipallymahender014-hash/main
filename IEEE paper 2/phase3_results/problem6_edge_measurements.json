@@ -1,0 +1,32 @@
+{
+  "disclosure": "Measured on a local CPU development machine (not a dedicated embedded/edge device). No physical edge hardware (e.g. Raspberry Pi, microcontroller, Jetson) was available in this environment. These numbers characterize CPU-only inference cost, intended as a lower bound reference point, not a validated embedded-deployment benchmark.",
+  "platform": {
+    "cpu_count": 20,
+    "torch_threads": 20,
+    "torch_version": "2.5.1"
+  },
+  "ecog_hrlnet_full_model": {
+    "param_count": 1282339,
+    "model_size_mb": 4.891735076904297,
+    "inference_latency_ms": {
+      "mean_ms": 70.77431369991973,
+      "p50_ms": 68.75710000167601,
+      "p95_ms": 100.63332999998234,
+      "p99_ms": 114.74434100033248,
+      "n_runs": 1000
+    },
+    "peak_rss_mb_during_run": 590.1640625
+  },
+  "option_critic_manager_head": {
+    "param_count": 24769,
+    "model_size_mb": 0.09448623657226562,
+    "inference_latency_ms": {
+      "mean_ms": 0.1240753002348356,
+      "p50_ms": 0.0886499765329063,
+      "p95_ms": 0.3176550293574109,
+      "p99_ms": 0.4949740419397129,
+      "n_runs": 1000
+    }
+  },
+  "note_flops": "FLOPs not measured: no FLOP profiler (e.g. fvcore/ptflops) is installed in this environment and a manual FLOP count for the full graph-attention + hierarchical-PPO forward pass was not performed; reporting a guessed FLOPs figure would violate the no-fabrication rule, so it is left unreported rather than estimated."
+}

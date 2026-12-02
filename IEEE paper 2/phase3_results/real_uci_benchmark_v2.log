@@ -1,0 +1,118 @@
+﻿cuda 409887 2006-12-16 17:20:00 2010-11-26 21:00:00
+T1 95595 61447 61448 pos 0.39890638
+T1 42 proposed_res 15s
+T1 42 proposed_pde 9s
+T1 42 proposed_full 13s
+T1 7 proposed_res 12s
+T1 7 proposed_pde 10s
+T1 7 proposed_full 13s
+T1 123 proposed_res 11s
+T1 123 proposed_pde 12s
+T1 123 proposed_full 12s
+T1 256 proposed_res 14s
+T1 256 proposed_pde 13s
+T1 256 proposed_full 13s
+T1 999 proposed_res 8s
+T1 999 proposed_pde 13s
+T1 999 proposed_full 9s
+T1 lag-power baseline ROC 0.8829944151818812
+T2 95599 61449 61450 pos 0.1663629
+T2 42 proposed_res 13s
+T2 42 proposed_pde 13s
+T2 42 proposed_full 13s
+T2 7 proposed_res 13s
+T2 7 proposed_pde 14s
+T2 7 proposed_full 13s
+T2 123 proposed_res 13s
+T2 123 proposed_pde 13s
+T2 123 proposed_full 13s
+T2 256 proposed_res 13s
+T2 256 proposed_pde 13s
+T2 256 proposed_full 12s
+T2 999 proposed_res 15s
+T2 999 proposed_pde 17s
+T2 999 proposed_full 14s
+T2 lag-power baseline ROC 0.3489377398774922
+T3 95595 61447 61448 pos -0.120353036
+T3 42 proposed_res 12s
+T3 42 proposed_pde 12s
+T3 42 proposed_full 13s
+T3 7 proposed_res 13s
+T3 7 proposed_pde 22s
+T3 7 proposed_full 19s
+T3 123 proposed_res 15s
+T3 123 proposed_pde 15s
+T3 123 proposed_full 16s
+T3 256 proposed_res 14s
+T3 256 proposed_pde 15s
+T3 256 proposed_full 14s
+T3 999 proposed_res 16s
+T3 999 proposed_pde 13s
+T3 999 proposed_full 16s
+T3 persistence RMSE 0.38070112466812134
+
+== T1 validation-selected proposed: proposed_full; test mean±std; p = Welch vs it on pr
+xgboost          val 0.9263±0.0004  acc 0.8313±0.0043  prec 0.7256±0.0091  rec 0.9284±0.0085  f1 0.8145±0.0026  roc 0.9230±0.0003  pr 0.8676±0.0009 params None p=3.52e-05
+proposed_pde     val 0.9211±0.0010  acc 0.8222±0.0020  prec 0.7200±0.0062  rec 0.9076±0.0111  f1 0.8029±0.0015  roc 0.9145±0.0012  pr 0.8550±0.0020 params 40156 p=0.369
+transformer      val 0.9224±0.0015  acc 0.8251±0.0019  prec 0.7253±0.0039  rec 0.9042±0.0079  f1 0.8049±0.0023  roc 0.9146±0.0021  pr 0.8549±0.0050 params 68481 p=0.64
+bilstm           val 0.9212±0.0015  acc 0.8221±0.0054  prec 0.7193±0.0106  rec 0.9090±0.0096  f1 0.8030±0.0038  roc 0.9140±0.0022  pr 0.8542±0.0039 params 138369 p=0.812
+gru              val 0.9211±0.0014  acc 0.8201±0.0039  prec 0.7181±0.0069  rec 0.9040±0.0073  f1 0.8003±0.0034  roc 0.9131±0.0026  pr 0.8538±0.0048 params 39617 p=0.977
+proposed_res     val 0.9214±0.0009  acc 0.8223±0.0040  prec 0.7209±0.0096  rec 0.9056±0.0128  f1 0.8027±0.0022  roc 0.9136±0.0013  pr 0.8537±0.0022 params 40276 p=0.997
+proposed_full    val 0.9214±0.0009  acc 0.8213±0.0038  prec 0.7184±0.0097  rec 0.9088±0.0137  f1 0.8023±0.0020  roc 0.9136±0.0013  pr 0.8537±0.0022 params 40277 p=1
+proposed_raw     val 0.9208±0.0007  acc 0.8221±0.0024  prec 0.7200±0.0063  rec 0.9069±0.0100  f1 0.8027±0.0017  roc 0.9139±0.0013  pr 0.8535±0.0026 params 40155 p=0.914
+gru_attn         val 0.9206±0.0014  acc 0.8200±0.0031  prec 0.7200±0.0065  rec 0.8980±0.0091  f1 0.7992±0.0027  roc 0.9119±0.0024  pr 0.8518±0.0048 params 39682 p=0.463
+cnn_lstm         val 0.9202±0.0013  acc 0.8178±0.0064  prec 0.7151±0.0121  rec 0.9041±0.0102  f1 0.7984±0.0040  roc 0.9116±0.0025  pr 0.8508±0.0044 params 35329 p=0.243
+random_forest    val 0.9194±0.0002  acc 0.8206±0.0008  prec 0.7140±0.0010  rec 0.9179±0.0006  f1 0.8032±0.0007  roc 0.9127±0.0002  pr 0.8499±0.0003 params None p=0.0186
+proposed_k8      val 0.9199±0.0007  acc 0.8151±0.0038  prec 0.7086±0.0090  rec 0.9118±0.0131  f1 0.7974±0.0022  roc 0.9114±0.0018  pr 0.8496±0.0026 params 40737 p=0.0276
+proposed_base    val 0.9189±0.0020  acc 0.8148±0.0025  prec 0.7108±0.0044  rec 0.9030±0.0090  f1 0.7955±0.0029  roc 0.9103±0.0025  pr 0.8491±0.0036 params 39379 p=0.0456
+lstm             val 0.9197±0.0005  acc 0.8140±0.0024  prec 0.7089±0.0045  rec 0.9055±0.0075  f1 0.7952±0.0023  roc 0.9096±0.0015  pr 0.8487±0.0023 params 52801 p=0.0083
+patchtst_lite    val 0.9186±0.0012  acc 0.8181±0.0069  prec 0.7174±0.0138  rec 0.8987±0.0112  f1 0.7977±0.0045  roc 0.9093±0.0031  pr 0.8480±0.0046 params 9121 p=0.0481
+tcn              val 0.9180±0.0030  acc 0.8199±0.0041  prec 0.7204±0.0071  rec 0.8968±0.0108  f1 0.7989±0.0041  roc 0.9103±0.0037  pr 0.8479±0.0059 params 26753 p=0.0957
+proposed_noJ     val 0.9173±0.0015  acc 0.8156±0.0027  prec 0.7124±0.0069  rec 0.9022±0.0109  f1 0.7961±0.0018  roc 0.9086±0.0021  pr 0.8455±0.0036 params 39185 p=0.00356
+informer_lite    val 0.9157±0.0012  acc 0.8157±0.0037  prec 0.7101±0.0098  rec 0.9098±0.0148  f1 0.7975±0.0007  roc 0.9064±0.0008  pr 0.8376±0.0017 params 34113 p=2.33e-06
+dlinear          val 0.9039±0.0008  acc 0.7952±0.0027  prec 0.6900±0.0056  rec 0.8839±0.0101  f1 0.7750±0.0024  roc 0.8881±0.0021  pr 0.8174±0.0022 params 7809 p=5.64e-09
+autoformer_lite  val 0.9020±0.0001  acc 0.7922±0.0042  prec 0.6812±0.0080  rec 0.9011±0.0098  f1 0.7758±0.0017  roc 0.8897±0.0004  pr 0.8165±0.0009 params 9217 p=2.31e-07
+
+== T2 validation-selected proposed: proposed_raw; test mean±std; p = Welch vs it on pr
+xgboost          val 0.8546±0.0008  acc 0.9248±0.0013  prec 0.7519±0.0110  rec 0.8188±0.0137  f1 0.7838±0.0016  roc 0.9659±0.0001  pr 0.8609±0.0005 params None p=0.347
+bilstm           val 0.8599±0.0064  acc 0.9247±0.0011  prec 0.7461±0.0138  rec 0.8309±0.0275  f1 0.7858±0.0053  roc 0.9668±0.0016  pr 0.8598±0.0046 params 138369 p=0.712
+proposed_raw     val 0.8582±0.0045  acc 0.9238±0.0031  prec 0.7460±0.0188  rec 0.8231±0.0155  f1 0.7824±0.0049  roc 0.9671±0.0015  pr 0.8587±0.0046 params 40155 p=1
+proposed_pde     val 0.8579±0.0046  acc 0.9233±0.0025  prec 0.7413±0.0114  rec 0.8281±0.0061  f1 0.7822±0.0051  roc 0.9671±0.0015  pr 0.8585±0.0047 params 40156 p=0.935
+transformer      val 0.8575±0.0162  acc 0.9253±0.0053  prec 0.7583±0.0196  rec 0.8095±0.0165  f1 0.7829±0.0143  roc 0.9659±0.0057  pr 0.8583±0.0164 params 68481 p=0.959
+proposed_res     val 0.8563±0.0054  acc 0.9218±0.0025  prec 0.7332±0.0095  rec 0.8337±0.0173  f1 0.7801±0.0076  roc 0.9662±0.0023  pr 0.8560±0.0078 params 40276 p=0.527
+proposed_full    val 0.8561±0.0055  acc 0.9226±0.0028  prec 0.7399±0.0107  rec 0.8253±0.0132  f1 0.7802±0.0078  roc 0.9662±0.0023  pr 0.8559±0.0078 params 40277 p=0.509
+tcn              val 0.8508±0.0029  acc 0.9226±0.0012  prec 0.7419±0.0071  rec 0.8207±0.0110  f1 0.7792±0.0032  roc 0.9663±0.0014  pr 0.8513±0.0045 params 26753 p=0.0319
+cnn_lstm         val 0.8466±0.0036  acc 0.9187±0.0018  prec 0.7262±0.0139  rec 0.8213±0.0174  f1 0.7706±0.0012  roc 0.9636±0.0008  pr 0.8454±0.0015 params 35329 p=0.00177
+gru              val 0.8491±0.0037  acc 0.9205±0.0011  prec 0.7419±0.0069  rec 0.8008±0.0064  f1 0.7702±0.0017  roc 0.9631±0.0010  pr 0.8441±0.0011 params 39617 p=0.00148
+lstm             val 0.8422±0.0039  acc 0.9167±0.0024  prec 0.7262±0.0152  rec 0.8029±0.0208  f1 0.7623±0.0056  roc 0.9616±0.0009  pr 0.8391±0.0040 params 52801 p=9.94e-05
+gru_attn         val 0.8278±0.0115  acc 0.9081±0.0038  prec 0.6870±0.0111  rec 0.8229±0.0108  f1 0.7488±0.0094  roc 0.9589±0.0025  pr 0.8250±0.0111 params 39682 p=0.00122
+proposed_k8      val 0.8280±0.0069  acc 0.9137±0.0017  prec 0.7209±0.0105  rec 0.7863±0.0150  f1 0.7520±0.0041  roc 0.9577±0.0023  pr 0.8235±0.0055 params 40737 p=5.51e-06
+random_forest    val 0.7164±0.0023  acc 0.8699±0.0019  prec 0.5797±0.0058  rec 0.7930±0.0101  f1 0.6697±0.0014  roc 0.9271±0.0002  pr 0.7403±0.0017 params None p=3.64e-08
+proposed_base    val 0.6695±0.0118  acc 0.8523±0.0046  prec 0.5414±0.0141  rec 0.7503±0.0445  f1 0.6281±0.0078  roc 0.9167±0.0020  pr 0.6442±0.0094 params 39379 p=1.22e-08
+proposed_noJ     val 0.6366±0.0018  acc 0.8422±0.0028  prec 0.5168±0.0059  rec 0.7914±0.0141  f1 0.6252±0.0026  roc 0.9118±0.0009  pr 0.6175±0.0018 params 39185 p=6.29e-10
+patchtst_lite    val 0.5335±0.0077  acc 0.8151±0.0132  prec 0.4686±0.0217  rec 0.8124±0.0220  f1 0.5942±0.0209  roc 0.8873±0.0076  pr 0.5236±0.0050 params 9121 p=6.31e-14
+dlinear          val 0.5027±0.0029  acc 0.7937±0.0073  prec 0.4290±0.0083  rec 0.7195±0.0387  f1 0.5370±0.0054  roc 0.8482±0.0026  pr 0.4781±0.0024 params 7809 p=2.4e-12
+informer_lite    val 0.4546±0.0064  acc 0.7394±0.0135  prec 0.3665±0.0108  rec 0.7731±0.0314  f1 0.4968±0.0045  roc 0.8327±0.0038  pr 0.4464±0.0054 params 34113 p=2.99e-14
+autoformer_lite  val 0.4563±0.0057  acc 0.7523±0.0039  prec 0.3555±0.0035  rec 0.6009±0.0139  f1 0.4467±0.0038  roc 0.7718±0.0024  pr 0.4336±0.0072 params 9217 p=2.43e-12
+
+== T3 validation-selected proposed: proposed_full; test mean±std; p = Welch vs it on RMSE
+xgboost          val -0.3055±0.0006  MAE 0.1577±0.0003  RMSE 0.2949±0.0002  R2 0.8765±0.0002 params None p=3.32e-06
+proposed_full    val -0.3214±0.0010  MAE 0.1812±0.0027  RMSE 0.3178±0.0015  R2 0.8565±0.0014 params 40277 p=1
+transformer      val -0.3249±0.0015  MAE 0.1775±0.0049  RMSE 0.3179±0.0018  R2 0.8565±0.0017 params 68481 p=0.982
+proposed_res     val -0.3214±0.0010  MAE 0.1813±0.0028  RMSE 0.3179±0.0015  R2 0.8565±0.0014 params 40276 p=0.969
+random_forest    val -0.3326±0.0003  MAE 0.1686±0.0001  RMSE 0.3180±0.0002  R2 0.8564±0.0002 params None p=0.807
+cnn_lstm         val -0.3226±0.0006  MAE 0.1776±0.0023  RMSE 0.3183±0.0015  R2 0.8561±0.0014 params 35329 p=0.657
+proposed_pde     val -0.3227±0.0013  MAE 0.1818±0.0062  RMSE 0.3197±0.0013  R2 0.8549±0.0011 params 40156 p=0.0735
+proposed_raw     val -0.3228±0.0012  MAE 0.1817±0.0061  RMSE 0.3197±0.0013  R2 0.8548±0.0011 params 40155 p=0.0703
+bilstm           val -0.3246±0.0008  MAE 0.1797±0.0038  RMSE 0.3200±0.0007  R2 0.8546±0.0006 params 138369 p=0.0325
+gru              val -0.3265±0.0006  MAE 0.1824±0.0036  RMSE 0.3217±0.0019  R2 0.8531±0.0017 params 39617 p=0.00824
+lstm             val -0.3269±0.0033  MAE 0.1805±0.0024  RMSE 0.3221±0.0031  R2 0.8527±0.0029 params 52801 p=0.0366
+gru_attn         val -0.3273±0.0008  MAE 0.1803±0.0037  RMSE 0.3221±0.0014  R2 0.8526±0.0013 params 39682 p=0.00168
+tcn              val -0.3275±0.0022  MAE 0.1859±0.0064  RMSE 0.3240±0.0023  R2 0.8509±0.0021 params 26753 p=0.00167
+proposed_k8      val -0.3273±0.0010  MAE 0.1820±0.0036  RMSE 0.3247±0.0012  R2 0.8502±0.0011 params 40737 p=6.72e-05
+patchtst_lite    val -0.3372±0.0045  MAE 0.1942±0.0138  RMSE 0.3348±0.0082  R2 0.8408±0.0078 params 9121 p=0.00877
+proposed_base    val -0.3439±0.0002  MAE 0.1887±0.0020  RMSE 0.3396±0.0014  R2 0.8362±0.0013 params 39379 p=1.33e-08
+informer_lite    val -0.3582±0.0020  MAE 0.1972±0.0071  RMSE 0.3485±0.0023  R2 0.8275±0.0023 params 34113 p=4.37e-08
+proposed_noJ     val -0.3584±0.0010  MAE 0.1944±0.0018  RMSE 0.3525±0.0017  R2 0.8235±0.0017 params 39185 p=8.1e-10
+autoformer_lite  val -0.3647±0.0004  MAE 0.1971±0.0032  RMSE 0.3591±0.0011  R2 0.8169±0.0011 params 9217 p=1.95e-10
+dlinear          val -0.3623±0.0009  MAE 0.2004±0.0032  RMSE 0.3592±0.0003  R2 0.8167±0.0003 params 7809 p=1.89e-07

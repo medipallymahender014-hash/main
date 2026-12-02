@@ -1,0 +1,41 @@
+2026-11-07 21:20:43,134 | INFO | Episode 0000 | reward=-140.3352 | energy_kwh=393.8008 | comfort_viol=27.4500 | n_terminations=145 | mean_option_duration=1.9726
+2026-11-07 21:20:45,434 | INFO | Episode 0001 | reward=-142.8396 | energy_kwh=397.5808 | comfort_viol=28.3500 | n_terminations=146 | mean_option_duration=1.9592
+2026-11-07 21:20:48,101 | INFO | Episode 0002 | reward=-142.9338 | energy_kwh=394.8883 | comfort_viol=28.8000 | n_terminations=153 | mean_option_duration=1.8701
+2026-11-07 21:20:50,916 | INFO | Episode 0003 | reward=-138.7082 | energy_kwh=381.6383 | comfort_viol=36.4500 | n_terminations=141 | mean_option_duration=2.0282
+2026-11-07 21:20:53,757 | INFO | Episode 0004 | reward=-138.0456 | energy_kwh=391.2925 | comfort_viol=28.3500 | n_terminations=144 | mean_option_duration=1.9862
+2026-11-07 21:22:20,288 | INFO | Episode 0000 | reward=-143.1791 | energy_kwh=395.1450 | comfort_viol=29.7000 | n_terminations=143 | mean_option_duration=2.0000
+2026-11-07 21:22:22,195 | INFO | Episode 0001 | reward=-139.1998 | energy_kwh=385.2042 | comfort_viol=34.2000 | n_terminations=149 | mean_option_duration=1.9200
+2026-11-07 21:22:24,290 | INFO | Episode 0002 | reward=-134.1435 | energy_kwh=381.1942 | comfort_viol=28.8000 | n_terminations=153 | mean_option_duration=1.8701
+2026-11-07 21:22:27,041 | INFO | Episode 0003 | reward=-142.8468 | energy_kwh=394.5317 | comfort_viol=31.9500 | n_terminations=150 | mean_option_duration=1.9073
+2026-11-07 21:22:29,791 | INFO | Episode 0004 | reward=-141.3200 | energy_kwh=390.4950 | comfort_viol=36.4500 | n_terminations=149 | mean_option_duration=1.9200
+2026-11-07 21:22:32,548 | INFO | Episode 0005 | reward=-145.1204 | energy_kwh=401.0583 | comfort_viol=32.4000 | n_terminations=152 | mean_option_duration=1.8824
+2026-11-07 21:22:35,155 | INFO | Episode 0006 | reward=-140.3412 | energy_kwh=391.5558 | comfort_viol=31.5000 | n_terminations=151 | mean_option_duration=1.8947
+2026-11-07 21:22:37,689 | INFO | Episode 0007 | reward=-141.3644 | energy_kwh=393.6042 | comfort_viol=30.6000 | n_terminations=148 | mean_option_duration=1.9329
+2026-11-07 21:22:40,305 | INFO | Episode 0008 | reward=-137.9869 | energy_kwh=389.0317 | comfort_viol=27.0000 | n_terminations=141 | mean_option_duration=2.0282
+2026-11-07 21:22:43,007 | INFO | Episode 0009 | reward=-139.3629 | energy_kwh=386.4242 | comfort_viol=26.5500 | n_terminations=141 | mean_option_duration=2.0282
+2026-11-07 21:24:09,152 | INFO | Episode 0000 | reward=-141.1419 | energy_kwh=394.2967 | comfort_viol=27.4500 | n_terminations=150 | mean_option_duration=1.9073
+2026-11-07 21:24:10,980 | INFO | Episode 0001 | reward=-142.8966 | energy_kwh=395.9458 | comfort_viol=28.8000 | n_terminations=158 | mean_option_duration=1.8113
+2026-11-07 21:24:14,237 | INFO | Episode 0002 | reward=-141.8619 | energy_kwh=395.8958 | comfort_viol=31.5000 | n_terminations=141 | mean_option_duration=2.0282
+2026-11-07 21:24:16,726 | INFO | Episode 0003 | reward=-137.4598 | energy_kwh=389.2883 | comfort_viol=28.3500 | n_terminations=145 | mean_option_duration=1.9726
+2026-11-07 21:24:19,187 | INFO | Episode 0004 | reward=-139.6577 | energy_kwh=386.7508 | comfort_viol=29.7000 | n_terminations=134 | mean_option_duration=2.1333
+2026-11-07 21:24:21,865 | INFO | Episode 0005 | reward=-140.7502 | energy_kwh=388.8142 | comfort_viol=32.4000 | n_terminations=155 | mean_option_duration=1.8462
+2026-11-07 21:24:24,317 | INFO | Episode 0006 | reward=-144.5876 | energy_kwh=401.0633 | comfort_viol=29.7000 | n_terminations=158 | mean_option_duration=1.8113
+2026-11-07 21:24:26,807 | INFO | Episode 0007 | reward=-142.1896 | energy_kwh=401.7700 | comfort_viol=26.5500 | n_terminations=145 | mean_option_duration=1.9726
+2026-11-07 21:24:29,298 | INFO | Episode 0008 | reward=-142.4794 | energy_kwh=397.8567 | comfort_viol=31.9500 | n_terminations=145 | mean_option_duration=1.9726
+2026-11-07 21:24:32,049 | INFO | Episode 0009 | reward=-136.8500 | energy_kwh=388.2267 | comfort_viol=26.5500 | n_terminations=147 | mean_option_duration=1.9459
+2026-11-07 21:24:59,330 | INFO | Episode 0010 | reward=-141.8881 | energy_kwh=398.4258 | comfort_viol=25.6500 | n_terminations=149 | mean_option_duration=1.9200 | mgr_loss=-4.7776 | h_policy_loss=0.0037 | l_policy_loss=0.0198 | h_value_loss=12.3858 | l_value_loss=12.3935 | h_entropy=3.2958 | l_entropy=17.5771
+2026-11-07 21:25:25,146 | INFO | Episode 0011 | reward=-141.3287 | energy_kwh=395.0125 | comfort_viol=28.3500 | n_terminations=140 | mean_option_duration=2.0426 | mgr_loss=-4.5631 | h_policy_loss=0.0039 | l_policy_loss=0.0098 | h_value_loss=12.1632 | l_value_loss=12.1337 | h_entropy=3.2952 | l_entropy=17.5727
+2026-11-07 21:25:50,698 | INFO | Episode 0012 | reward=-134.2396 | energy_kwh=383.2325 | comfort_viol=27.9000 | n_terminations=152 | mean_option_duration=1.8824 | mgr_loss=-4.5509 | h_policy_loss=0.0008 | l_policy_loss=0.0039 | h_value_loss=10.7372 | l_value_loss=10.7056 | h_entropy=3.2941 | l_entropy=17.5642
+2026-11-09 08:20:45,986 | INFO | Episode 0000 | reward=-146.0869 | energy_kwh=402.9667 | comfort_viol=31.0500 | n_terminations=151 | mean_option_duration=1.8947
+2026-11-09 08:20:47,194 | INFO | Episode 0001 | reward=-138.5985 | energy_kwh=392.4833 | comfort_viol=26.1000 | n_terminations=148 | mean_option_duration=1.9329
+2026-11-09 08:20:48,512 | INFO | Episode 0002 | reward=-139.4406 | energy_kwh=391.1667 | comfort_viol=27.4500 | n_terminations=151 | mean_option_duration=1.8947
+2026-11-09 08:20:49,844 | INFO | Episode 0003 | reward=-142.8053 | energy_kwh=393.3950 | comfort_viol=34.2000 | n_terminations=144 | mean_option_duration=1.9862
+2026-11-09 08:20:51,171 | INFO | Episode 0004 | reward=-141.9096 | energy_kwh=395.7842 | comfort_viol=27.0000 | n_terminations=144 | mean_option_duration=1.9862
+2026-11-09 17:53:20,864 | INFO | Episode 0000 | reward=-134.9427 | energy_kwh=377.1700 | comfort_viol=31.5000 | n_terminations=161 | mean_option_duration=1.7778
+2026-11-09 17:53:21,641 | INFO | Episode 0001 | reward=-138.3662 | energy_kwh=384.0733 | comfort_viol=32.4000 | n_terminations=153 | mean_option_duration=1.8701
+2026-11-09 17:53:22,363 | INFO | Episode 0002 | reward=-137.9919 | energy_kwh=387.9033 | comfort_viol=29.7000 | n_terminations=164 | mean_option_duration=1.7455
+2026-11-09 17:53:23,172 | INFO | Episode 0003 | reward=-141.7155 | energy_kwh=392.5417 | comfort_viol=31.9500 | n_terminations=169 | mean_option_duration=1.6941
+2026-11-09 17:53:23,929 | INFO | Episode 0004 | reward=-140.9495 | energy_kwh=391.3450 | comfort_viol=31.9500 | n_terminations=156 | mean_option_duration=1.8344
+2026-11-09 17:53:24,590 | INFO | Episode 0005 | reward=-145.5884 | energy_kwh=403.0267 | comfort_viol=32.4000 | n_terminations=165 | mean_option_duration=1.7349
+2026-11-09 17:53:25,251 | INFO | Episode 0006 | reward=-142.5159 | energy_kwh=396.4992 | comfort_viol=28.8000 | n_terminations=165 | mean_option_duration=1.7349
+2026-11-09 17:53:25,926 | INFO | Episode 0007 | reward=-143.9706 | energy_kwh=396.8875 | comfort_viol=31.0500 | n_terminations=154 | mean_option_duration=1.8581

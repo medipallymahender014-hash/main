@@ -1,0 +1,20 @@
+{
+  "variant": "multiscale_rbf_sigmas_0.75_1.5_3.0",
+  "result": {
+    "params": 39761,
+    "accuracy_pct": 84.15892672858617,
+    "precision_pct": 37.5,
+    "recall_pct": 0.9836065573770493,
+    "f1_pct": 1.916932907348243,
+    "roc_auc": 0.7560368626584884,
+    "pr_auc": 0.33157251475227395,
+    "confusion_matrix": {
+      "TP": 6,
+      "TN": 3256,
+      "FP": 10,
+      "FN": 604
+    }
+  },
+  "reference_patchtst_roc_auc": 0.7716,
+  "reference_base_flowsense_roc_auc": 0.7615070322146708
+}

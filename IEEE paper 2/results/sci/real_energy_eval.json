@@ -1,0 +1,57 @@
+[
+  {
+    "method": "Rule-Based Heuristic",
+    "reward_mean": -140.468,
+    "reward_std": 0.247,
+    "energy_kwh_mean": 412.997,
+    "energy_kwh_std": 4.607,
+    "comfort_viol_mean": 22.53,
+    "comfort_viol_std": 7.107,
+    "peak_kw_mean": 28.13,
+    "peak_kw_std": 0.0
+  },
+  {
+    "method": "Flat PPO (single-policy RL)",
+    "reward_mean": -28.258,
+    "reward_std": 0.553,
+    "energy_kwh_mean": 150.101,
+    "energy_kwh_std": 1.344,
+    "comfort_viol_mean": 0.45,
+    "comfort_viol_std": 0.465,
+    "peak_kw_mean": 10.123,
+    "peak_kw_std": 0.703
+  },
+  {
+    "method": "Context-Adaptive RL",
+    "reward_mean": -45.589,
+    "reward_std": 1.777,
+    "energy_kwh_mean": 189.461,
+    "energy_kwh_std": 4.36,
+    "comfort_viol_mean": 1.995,
+    "comfort_viol_std": 0.794,
+    "peak_kw_mean": 14.751,
+    "peak_kw_std": 1.631
+  },
+  {
+    "method": "Graph-Aware RL (no hierarchy)",
+    "reward_mean": -43.159,
+    "reward_std": 1.644,
+    "energy_kwh_mean": 183.224,
+    "energy_kwh_std": 3.759,
+    "comfort_viol_mean": 2.775,
+    "comfort_viol_std": 0.862,
+    "peak_kw_mean": 14.58,
+    "peak_kw_std": 1.398
+  },
+  {
+    "method": "ECOG-HRLNet (Proposed HRL)",
+    "reward_mean": -16.369,
+    "reward_std": 0.738,
+    "energy_kwh_mean": 119.312,
+    "energy_kwh_std": 0.818,
+    "comfort_viol_mean": 0.045,
+    "comfort_viol_std": 0.135,
+    "peak_kw_mean": 6.968,
+    "peak_kw_std": 1.006
+  }
+]

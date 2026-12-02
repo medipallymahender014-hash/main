@@ -1,0 +1,11 @@
+WATCH LOOP EXITED - v3 run genuinely complete
+2026-11-09 23:23:17,355 | INFO | Episode 0299 | reward=-15.0375 | energy_kwh=116.4267 | comfort_viol=0.0000 | n_terminations=200 | mean_option_duration=1.4328 | mgr_loss=0.0334 | h_policy_loss=-0.0397 | l_policy_loss=0.0011 | h_value_loss=0.0054 | l_value_loss=0.0054 | h_entropy=2.9608 | l_entropy=8.1557
+ECOG-HRLNet parameters:
+  Context encoder : 0.71M
+  Graph attention : 0.28M
+  Manager (HLP)   : 0.14M
+  Worker  (LLP)   : 0.15M
+  Total           : 1.28M
+Seed 999 done: mean_reward_last20=-15.373
+
+All 5 seeds complete in 19772.9s. Results: C:\Users\kalya\PD\IEEE_2_IOT_mahender\phase2_experiments\..\phase3_results\flowsense_full_run.json

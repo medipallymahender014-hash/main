@@ -1,0 +1,63 @@
+simulation:
+  horizon_hours: 24
+  timestep_minutes: 5
+  strategic_interval_minutes: 60
+  n_appliances: 16
+  n_rooms: 5
+  n_users: 1
+  history_window: 60        # timesteps of context history
+  n_households_train: 35
+  n_households_val: 8
+  n_households_test: 7
+  phase: 1
+
+training:
+  episodes: 150
+  test_episodes: 50
+  warmup_episodes: 10
+  batch_size: 256
+  replay_buffer_size: 10000
+  checkpoint_interval: 10
+  seed: 42
+  device: auto             # auto | cpu | cuda
+
+model:
+  context_input_dim: 11
+  context_hidden_dim: 128
+  context_output_dim: 128
+  gat_node_dim: 32
+  gat_hidden_dim: 64
+  gat_output_dim: 64
+  gat_heads: 4
+  gat_dropout: 0.1
+  combined_dim: 192        # context_output_dim + gat_output_dim
+  manager_hidden: [128, 64]
+  worker_hidden: [128, 64]
+  action_embed_dim: 32
+  n_high_actions: 27       # 3 budget modes x 3 op modes x 3 priority tiers
+  n_low_actions: 3         # OFF | LOW | FULL per appliance
+  n_total_nodes: 22        # 16 appliances + 5 rooms + 1 user
+
+ppo:
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  gamma: 0.95
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_loss_coef: 0.5
+  max_grad_norm: 1.0
+  n_update_epochs: 4
+  manager_update_interval: 12   # steps between manager decisions (60min/5min)
+
+reward:
+  alpha: 0.7               # energy penalty weight
+  beta: 0.3                # comfort penalty weight
+  gamma_peak: 0.5          # peak demand penalty weight
+  peak_limit_kw: 5.0
+
+logging:
+  log_dir: logs/phase1
+  checkpoint_dir: checkpoints/phase1
+  results_dir: results/phase1
+  tensorboard: true
